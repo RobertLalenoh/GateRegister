@@ -1,8 +1,83 @@
 # Gate Register
 
-ASP.NET Core MVC application for the security guards: who enters and leaves the premises,
-walk-in visitors, emergencies and accidents, PDF reports (visits and incidents per day, week, month
-or year), Registrations for employees and contractors, and Settings. English and Bahasa Indonesia.
+A web app for the security guards at the gate. It records who enters and leaves the premises, shows who is inside
+right now, and keeps a log of emergencies and accidents. It runs on a tablet or PC in English and Bahasa Indonesia.
+
+![Guard screen with counters, the check-in list and recent activity](docs/images/guard-screen.png)
+
+*All names, companies and incidents in the pictures are made-up sample data.*
+
+**Contents:** [What it can do](#what-it-can-do) · [Run with Docker](#run-with-docker) ·
+[Open in Visual Studio](#open-and-run-in-visual-studio) · [No authentication](#no-authentication-for-now) ·
+[Before going live](#before-going-live)
+
+## What it can do
+
+### Check people in and out
+
+The guard screen lists everyone who is **outside** or **inside**. One tap checks an employee or contractor in or out.
+
+- Search by name, company or badge number, or filter by employees, contractors and visitors.
+- Counters show how many people are inside and how many alerts there are.
+- A contractor whose pass has expired or is not valid yet cannot be checked in; the button shows the reason.
+- Contractors and visitors who stay longer than the overstay limit (10 hours by default) are flagged.
+- The screen refreshes every 30 seconds, so check-ins at another gate appear by themselves.
+
+### Register walk-in visitors
+
+Guests, couriers and other visitors without a registration are added with a short form: name, organisation, who they
+are visiting, visitor badge and purpose. Saving the form checks them in. Only the last 4 digits of an ID are asked for.
+
+### Evacuation list
+
+One tap shows everyone on the premises, with company or host and the time they came in. Print it and tick people off
+at the assembly point.
+
+![Evacuation list with a tick box for each person](docs/images/evacuation-list.png)
+
+### Emergencies and accidents
+
+Record what happened, where, how serious it was, who was involved, what was done and who was informed. Each incident
+gets its own number, a follow-up log and a PDF report. The form shows the Indonesian emergency numbers. While a high or critical
+incident is open, a red bar stays visible on every page.
+
+![List of incidents with type, severity and status](docs/images/incidents.png)
+
+<details>
+<summary>Show the incident form</summary>
+
+![Incident form with emergency numbers, type, severity and description](docs/images/incident.png)
+
+</details>
+
+### PDF reports
+
+Download all visits and incidents for a day, week, month or year. The report has a summary, the total time on the
+premises per person, every visit and every incident. Visits can be limited to employees, contractors or visitors.
+
+![Report page with a choice of day, week, month or year](docs/images/reports.png)
+
+### Registrations
+
+Manage the employees and contractors who come in regularly: company, department, badge number, internal contact
+person, validity dates and a note for the guards. People can be blocked without losing their visit history. Many
+people can be added or updated at once by importing a CSV file.
+
+![Registered employees and contractors with their pass status](docs/images/registrations.png)
+
+### Two languages and a built-in manual
+
+Switch between English and Bahasa Indonesia with one tap. The **Help** page contains the full user manual in both
+languages, also as a PDF.
+
+<details>
+<summary>Show the guard screen in Bahasa Indonesia</summary>
+
+![Guard screen in Bahasa Indonesia](docs/images/guard-screen-id.png)
+
+</details>
+
+## Technology
 
 | | |
 |---|---|
@@ -135,6 +210,7 @@ Docker images in the `Dockerfile` to `10.0`.
 ```
 GateRegister.sln            Visual Studio solution
 docker-compose.yml          Docker run configuration
+docs/images/                Pictures used in this README
 GateRegister/
   Controllers/   Home (guard screen), Visitors, People (Registrations), Incidents, Reports, Settings, Culture (EN/ID)
   Data/          AppDbContext, SeedData (sample data)
