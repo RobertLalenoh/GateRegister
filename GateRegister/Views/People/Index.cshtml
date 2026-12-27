@@ -1,0 +1,79 @@
+@* Registrations: list of employees and contractors. *@
+@model PersonListViewModel
+@{
+    ViewData["Title"] = L["Registrations"].Value;
+    @* Local C# function: picks the CSS class (green / orange / red) for the status label. *@
+    string StatusClass(Refusal r) => r switch { Refusal.None => "st-ok", Refusal.NotYetValid => "st-wait", _ => "st-bad" };
+}
+<div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+    <div>
+        <h1 class="fs-3 mb-1">@L["Registered employees and contractors"]</h1>
+        <p class="text-body-secondary mb-0">@L["People in this list can be checked in and out with one tap on the guard screen."]</p>
+    </div>
+    <div class="ms-auto d-flex flex-wrap gap-2">
+        <a class="btn btn-lg btn-dark" asp-action="Create" asp-route-type="Employee">+ @L["New employee"]</a>
+        <a class="btn btn-lg btn-outline-primary" asp-action="Create" asp-route-type="Contractor">+ @L["New contractor"]</a>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    @* Filter form using GET, so the filters end up in the URL (bookmarkable).
+       data-autosubmit: site.js submits it automatically when a filter changes or after typing.
+       <noscript> shows a Search button only when JavaScript is off. *@
+    <form method="get" class="card-body" data-autosubmit>
+        <div class="row g-2">
+            <div class="col-md-6">
+                <input name="q" value="@Model.Q" class="form-control" type="search" placeholder="@L["Search name, department, company or badge no."]" autocomplete="off" />
+            </div>
+            <div class="col-6 col-md-3">
+                <select name="type" class="form-select">
+                    @* selected="@(bool)": Razor writes selected="selected" when true and leaves it out when false. *@
+                    <option value="" selected="@(Model.Type is null)">@L["Employees and contractors"]</option>
+                    <option value="Employee" selected="@(Model.Type == PersonType.Employee)">@L["Employees"]</option>
+                    <option value="Contractor" selected="@(Model.Type == PersonType.Contractor)">@L["Contractors"]</option>
+                </select>
+            </div>
+            <div class="col-6 col-md-3">
+                <select name="status" class="form-select">
+                    <option value="all" selected="@(Model.Status == "all")">@L["All statuses"]</option>
+                    <option value="valid" selected="@(Model.Status == "valid")">@L["Valid"]</option>
+                    <option value="attention" selected="@(Model.Status == "attention")">@L["Expired, blocked or not yet valid"]</option>
+                </select>
+            </div>
+        </div>
+        <noscript><button type="submit" class="btn btn-dark mt-2">@L["Search"]</button></noscript>
+    </form>
+    <div class="table-responsive">
+        <table class="table bo-table mb-0">
+            <thead>
+                <tr><th>@L["Name"]</th><th>@L["Type"]</th><th>@L["Company / department"]</th><th>@L["Badge no."]</th><th>@L["Valid"]</th><th>@L["Status"]</th><th></th></tr>
+            </thead>
+            <tbody>
+                @* Deconstruct each (Person, Refusal) tuple into two variables. *@
+                @foreach (var (p, refusal) in Model.Items)
+                {
+                    <tr>
+                        <td><strong>@p.Name</strong>@if (!string.IsNullOrEmpty(p.Phone)) { <div class="muted">@p.Phone</div> }</td>
+                        <td>@L[Labels.Of(p.Type)]</td>
+                        <td>
+                            @p.OrganisationLine
+                            @if (p.ContactPerson is not null) { <div class="muted">@L["Contact person (internal)"]: @p.ContactPerson.Name</div> }
+                        </td>
+                        <td>@(p.BadgeNo ?? "—")</td>
+                        <td class="since">
+                            @if (p.ValidFrom is null && p.ValidUntil is null) { @L["no end date"] }
+                            else { @(p.ValidFrom is { } f ? Format.Date(f) : "…") <text> – </text> @(p.ValidUntil is { } u ? Format.Date(u) : L["no end date"].Value) }
+                        </td>
+                        <td><span class="st @StatusClass(refusal)">@L[Labels.Of(refusal)]</span></td>
+                        <td class="text-end"><a class="btn btn-outline-primary rounded-0" asp-action="Edit" asp-route-id="@p.Id">@L["Edit"]</a></td>
+                    </tr>
+                }
+                @if (Model.Items.Count == 0)
+                {
+                    <tr><td colspan="7" class="text-center text-body-secondary py-4">@L["No people match these filters."]</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<p class="small text-body-secondary mt-2">@L["Deactivate people instead of deleting them, so their visit history stays complete."]</p>

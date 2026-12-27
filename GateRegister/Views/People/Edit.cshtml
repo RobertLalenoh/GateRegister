@@ -1,0 +1,92 @@
+@* One form for both "new" and "edit" (Id null = new). Contractor-only fields are only rendered
+   for contractors. The form posts to PeopleController.Save. *@
+@model PersonEditViewModel
+@{
+    var con = Model.Type == PersonType.Contractor;
+    var title = Model.Id is null ? (con ? L["New contractor"] : L["New employee"]) : L["Edit person"];
+    ViewData["Title"] = title.Value;
+    var companies = (List<string>)ViewBag.Companies;
+    var departments = (List<string>)ViewBag.Departments;
+}
+<div class="form-page">
+    <h1 class="fs-3 mb-1">@title</h1>
+    <p class="text-body-secondary">@L[Labels.Of(Model.Type)]@if (Model.Id is not null && con) { <text> · @Model.BadgeNo</text> }</p>
+
+    <form asp-action="Save" method="post" class="card shadow-sm card-body">
+        @* Hidden fields carry the id and type back to the server with the POST. *@
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="Type" />
+        <div asp-validation-summary="ModelOnly" class="form-error mb-3"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Name" class="form-label"></label> *
+                <input asp-for="Name" class="form-control" autocomplete="off" />
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+            @* Company for everyone, then Department for employees only.
+               <datalist>: the browser suggests existing values while typing (free text still allowed). *@
+            <div class="col-md-6">
+                <label asp-for="Company" class="form-label"></label> *
+                <input asp-for="Company" class="form-control" list="companyList" autocomplete="off" />
+                <datalist id="companyList">@foreach (var c in companies) { <option value="@c"></option> }</datalist>
+                <span asp-validation-for="Company" class="text-danger small"></span>
+            </div>
+            @if (!con)
+            {
+                <div class="col-md-6">
+                    <label asp-for="Department" class="form-label"></label> *
+                    <input asp-for="Department" class="form-control" list="departmentList" autocomplete="off" />
+                    <datalist id="departmentList">@foreach (var d in departments) { <option value="@d"></option> }</datalist>
+                    <span asp-validation-for="Department" class="text-danger small"></span>
+                </div>
+            }
+            @if (con)
+            {
+                <div class="col-md-6">
+                    <label asp-for="ContactPersonId" class="form-label"></label> *
+                    <select asp-for="ContactPersonId" asp-items="ViewBag.Contacts" class="form-select"><option value="">—</option></select>
+                    <span asp-validation-for="ContactPersonId" class="text-danger small"></span>
+                </div>
+            }
+            @* Badge number: contractors only. *@
+            @if (con)
+            {
+                <div class="col-md-6">
+                    <label asp-for="BadgeNo" class="form-label"></label>
+                    <input asp-for="BadgeNo" class="form-control" autocomplete="off" />
+                    <div class="form-text">@L["Filled in automatically; change it if the card has another number."]</div>
+                    <span asp-validation-for="BadgeNo" class="text-danger small"></span>
+                </div>
+            }
+            <div class="col-md-6">
+                <label asp-for="Phone" class="form-label"></label>
+                <input asp-for="Phone" class="form-control" type="tel" autocomplete="off" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="ValidFrom" class="form-label"></label>
+                @* [DataType(Date)] on the property makes this an <input type="date"> with a date picker. *@
+                <input asp-for="ValidFrom" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="ValidUntil" class="form-label"></label>@(con ? " *" : "")
+                <input asp-for="ValidUntil" class="form-control" />
+                <span asp-validation-for="ValidUntil" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="IsActive" class="form-label"></label>
+                <select asp-for="IsActive" class="form-select">
+                    <option value="True">@L["Active"]</option>
+                    <option value="False">@L["Blocked"]</option>
+                </select>
+            </div>
+            <div class="col-12">
+                <label asp-for="Note" class="form-label"></label>
+                <input asp-for="Note" class="form-control" autocomplete="off" />
+            </div>
+        </div>
+        <div class="d-flex gap-2 justify-content-end mt-4">
+            <a class="btn btn-outline-secondary rounded-0" asp-action="Index">@L["Cancel"]</a>
+            <button type="submit" class="btn btn-dark toggle">@L["Save"]</button>
+        </div>
+    </form>
+</div>

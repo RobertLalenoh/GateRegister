@@ -1,0 +1,164 @@
+@* Guard screen. The controller (HomeController.Index) prepares a GuardViewModel;
+   this view turns it into HTML. Lines starting with @ are C#; everything else is HTML. *@
+@model GuardViewModel
+@{
+    @* Page title for the browser tab (used in the layout's <title>). *@
+    ViewData["Title"] = L["Guard screen"].Value;
+    @* The four filter buttons as a small array of (value, label) tuples, looped over below. *@
+    var filters = new (PersonType? Value, string Label)[]
+    {
+        (null, "All"), (PersonType.Employee, "Employees"), (PersonType.Contractor, "Contractors"), (PersonType.Visitor, "Visitors")
+    };
+}
+
+@* Counter strip. Bootstrap grid: "row" with columns; col-6 = half width on phones,
+   col-md-3 = quarter width from tablet size up, so 2x2 on a phone and 4 in a row on a tablet. *@
+<div class="row g-2 mb-3">
+    <div class="col-6 col-md-3"><div class="stat in"><div class="n">@Model.InsideCount</div>@L["Inside now"]</div></div>
+    <div class="col-6 col-md-3"><div class="stat emp"><div class="n">@Model.EmployeesInside</div>@L["Employees inside"]</div></div>
+    <div class="col-6 col-md-3"><div class="stat oth"><div class="n">@Model.OthersInside</div>@L["Contractors & visitors inside"]</div></div>
+    <div class="col-6 col-md-3"><div class="stat alert-s"><div class="n">@Model.Alerts</div>@L["Alerts (expired / overstay)"]</div></div>
+</div>
+
+<div class="row g-3">
+    @* Left: the person list (2/3 width on large screens; full width on smaller ones). *@
+    <section class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body pb-0">
+                <div class="search-wrap mb-2">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+                    @* Search box. Filtering happens instantly in the browser (site.js): data-filter says which rows
+                       to filter, data-empty which message to show when nothing matches. *@
+                    <input id="q" class="form-control search" type="search" placeholder="@L["Search name, company or badge no."]"
+                           autocomplete="off" data-filter="#list .person" data-empty="#listEmpty" />
+                </div>
+                <div class="d-flex flex-wrap gap-2 mb-2">
+                    @* Filter buttons are links (GET) that reload the page with ?type=...; the active one is dark. *@
+                    @foreach (var f in filters)
+                    {
+                        <a class="btn btn-sm chip px-3 @(Model.Type == f.Value ? "btn-dark" : "btn-outline-secondary")"
+                           asp-action="Index" asp-route-tab="@Model.Tab" asp-route-type="@f.Value">@L[f.Label]</a>
+                    }
+                </div>
+                @* Bootstrap tabs, also plain links: ?tab=out or ?tab=in. The badge shows the count. *@
+                <ul class="nav nav-tabs">
+                    <li class="nav-item">
+                        <a class="nav-link @(Model.Tab == "out" ? "active" : "")" asp-action="Index" asp-route-tab="out" asp-route-type="@Model.Type">
+                            @L["Outside"] <span class="badge text-bg-secondary">@Model.OutsideCount</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(Model.Tab == "in" ? "active" : "")" asp-action="Index" asp-route-tab="in" asp-route-type="@Model.Type">
+                            @L["Inside"] <span class="badge badge-in">@Model.InsideCount</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div id="list">
+                @* One row per person. data-search holds the lower-case text the search box matches against.
+                   avatar av-Employee/av-Contractor/av-Visitor gets its colour from site.css. *@
+                @foreach (var r in Model.Rows)
+                {
+                    var blocked = r.Refusal != Refusal.None;
+                    var search = $"{r.Name} {r.Organisation} {r.Host} {r.BadgeNo}".ToLowerInvariant();
+                    <div class="person @(blocked ? "blocked" : "")" data-search="@search">
+                        <div class="avatar av-@r.Type">@Format.Initials(r.Name)</div>
+                        <div class="flex-grow-1">
+                            <div class="fw-semibold">@r.Name <partial name="_TypeBadge" model="r.Type" /></div>
+                            <div class="meta">
+                                @Format.OrgLine(r.Organisation, r.Host, L)
+                                @if (!string.IsNullOrEmpty(r.BadgeNo)) { <text> · @r.BadgeNo</text> }
+                                ·
+                                @* Status text: inside since..., or why the pass is refused, or valid until..., or just "Outside". *@
+                                @if (r.InSinceUtc is DateTime since)
+                                {
+                                    <span class="since @(r.Overstay ? "text-danger fw-bold" : "")">
+                                        @L["In since"] @Clock.ToLocal(since).ToString("HH:mm") · @Format.Duration(Clock.UtcNow - since, L)@if (r.Overstay) { <text> · @L["overstay"]</text> }
+                                    </span>
+                                }
+                                else if (r.Refusal == Refusal.Expired && r.ValidUntil is DateOnly expiredOn)
+                                {
+                                    <span class="text-danger fw-bold">@L["Pass expired"] @Format.Date(expiredOn)</span>
+                                }
+                                else if (r.Refusal == Refusal.NotYetValid && r.ValidFrom is DateOnly validFrom)
+                                {
+                                    <span class="text-danger fw-bold">@L["Not yet valid"] · @L["valid from"] @Format.Date(validFrom)</span>
+                                }
+                                else if (blocked)
+                                {
+                                    <span class="text-danger fw-bold">@L[Labels.Of(r.Refusal)]</span>
+                                }
+                                else if (r.ValidUntil is DateOnly until)
+                                {
+                                    <span>@L["Pass valid until"] @Format.Date(until)</span>
+                                }
+                                else
+                                {
+                                    @L["Outside"]
+                                }
+                            </div>
+                            @if (!string.IsNullOrEmpty(r.Note)) { <div class="meta fst-italic">@r.Note</div> }
+                        </div>
+
+                        @* The button on the right. Inside -> "Check out" form; refused -> disabled red button;
+                           otherwise -> "Check in" form. Each form posts to HomeController with hidden fields for the
+                           person/visit id and the current tab and filter (so the page comes back the same). *@
+                        @if (r.VisitId is int visitId)
+                        {
+                            <form asp-action="CheckOut" method="post" class="m-0">
+                                <input type="hidden" name="visitId" value="@visitId" />
+                                <input type="hidden" name="tab" value="@Model.Tab" />
+                                <input type="hidden" name="type" value="@Model.Type" />
+                                <button type="submit" class="btn btn-out toggle">@L["Check out"]</button>
+                            </form>
+                        }
+                        else if (blocked)
+                        {
+                            <button type="button" class="btn btn-outline-danger toggle" disabled>@L[Labels.Of(r.Refusal)]</button>
+                        }
+                        else if (r.PersonId is int personId)
+                        {
+                            <form asp-action="CheckIn" method="post" class="m-0">
+                                <input type="hidden" name="personId" value="@personId" />
+                                <input type="hidden" name="tab" value="@Model.Tab" />
+                                <input type="hidden" name="type" value="@Model.Type" />
+                                <button type="submit" class="btn btn-in toggle">@L["Check in"]</button>
+                            </form>
+                        }
+                    </div>
+                }
+                @* Shown when the list is empty, or when the search box filters out every row. *@
+                <p id="listEmpty" class="text-center text-body-secondary py-5 mb-0" hidden="@(Model.Rows.Count > 0)">@L["Nobody matches this search."]</p>
+            </div>
+        </div>
+    </section>
+
+    @* Right: action buttons and the recent-activity list. *@
+    <aside class="col-lg-4 d-flex flex-column gap-3">
+        <a class="btn btn-lg btn-sos py-3" asp-controller="Incidents" asp-action="Create">⚠ @L["Report emergency / accident"]</a>
+        <div class="d-grid gap-2">
+            <a class="btn btn-lg btn-dark" asp-controller="Visitors" asp-action="Create">+ @L["Register walk-in visitor"]</a>
+            <a class="btn btn-lg btn-outline-danger rounded-0" asp-action="Evacuation">@L["Evacuation list"]</a>
+            <a class="btn btn-lg btn-outline-primary" asp-controller="Reports" asp-action="Index">@L["Export report (PDF)"]</a>
+        </div>
+        <div class="card shadow-sm">
+            <div class="card-header fw-bold">@L["Recent activity"]</div>
+            <ul class="list-unstyled feed px-3 mb-0">
+                @foreach (var f in Model.Feed)
+                {
+                    <li><time>@Clock.ToLocal(f.AtUtc).ToString("HH:mm")</time><strong>@L[f.Kind]</strong> @f.Text <span class="text-body-secondary">· @L[f.Detail]</span></li>
+                }
+                @if (Model.Feed.Count == 0)
+                {
+                    <li class="text-body-secondary">@L["No movements in the last 24 hours."]</li>
+                }
+            </ul>
+        </div>
+    </aside>
+</div>
+
+@* Page-specific script: reload every 30 seconds so check-ins at other gates appear. *@
+@section Scripts {
+    <script>GateRegister.autoRefresh(30);</script>
+}

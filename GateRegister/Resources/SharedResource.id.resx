@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="&quot;Valid until&quot; must be on or after &quot;valid from&quot;." xml:space="preserve"><value>"Berlaku s/d" harus sama dengan atau setelah "berlaku dari".</value></data>
+  <data name="... and {0} more." xml:space="preserve"><value>... dan {0} lainnya.</value></data>
+  <data name="A deactivated guard is signed out within 5 minutes and cannot sign in again." xml:space="preserve"><value>Petugas yang dinonaktifkan akan keluar dalam 5 menit dan tidak dapat masuk lagi.</value></data>
+  <data name="A value is too long." xml:space="preserve"><value>Ada nilai yang terlalu panjang.</value></data>
+  <data name="Account active" xml:space="preserve"><value>Akun aktif</value></data>
+  <data name="Account {0} created." xml:space="preserve"><value>Akun {0} dibuat.</value></data>
+  <data name="Account {0} saved." xml:space="preserve"><value>Akun {0} tersimpan.</value></data>
+  <data name="Account {0} unlocked." xml:space="preserve"><value>Kunci akun {0} dibuka.</value></data>
+  <data name="Accounts are deactivated instead of deleted, so the history stays complete. Sessions end automatically after 4 hours." xml:space="preserve"><value>Akun dinonaktifkan, bukan dihapus, agar riwayat tetap lengkap. Sesi berakhir otomatis setelah 4 jam.</value></data>
+  <data name="Actions taken" xml:space="preserve"><value>Tindakan yang diambil</value></data>
+  <data name="Active" xml:space="preserve"><value>Aktif</value></data>
+  <data name="Active must be Yes or No." xml:space="preserve"><value>Active harus Yes atau No.</value></data>
+  <data name="Add" xml:space="preserve"><value>Tambah</value></data>
+  <data name="Add an update, e.g. ambulance arrived 19:58" xml:space="preserve"><value>Tambahkan perkembangan, mis. ambulans tiba 19.58</value></data>
+  <data name="Add or update many people at once. Existing people are updated, not added twice: contractors are matched by badge no., employees by full name and company." xml:space="preserve"><value>Tambah atau perbarui banyak orang sekaligus. Orang yang sudah ada diperbarui, tidak ditambahkan dua kali: kontraktor dicocokkan dengan no. kartu, karyawan dengan nama lengkap dan perusahaan.</value></data>
+  <data name="Admin" xml:space="preserve"><value>Admin</value></data>
+  <data name="Alerts (expired / overstay)" xml:space="preserve"><value>Peringatan (kedaluwarsa / melebihi waktu)</value></data>
+  <data name="All" xml:space="preserve"><value>Semua</value></data>
+  <data name="All statuses" xml:space="preserve"><value>Semua status</value></data>
+  <data name="All types" xml:space="preserve"><value>Semua jenis</value></data>
+  <data name="Ambulance" xml:space="preserve"><value>Ambulans</value></data>
+  <data name="At least 10 characters, with an upper-case letter, a lower-case letter and a digit." xml:space="preserve"><value>Minimal 10 karakter, dengan huruf besar, huruf kecil dan angka.</value></data>
+  <data name="Average per visit" xml:space="preserve"><value>Rata-rata per kunjungan</value></data>
+  <data name="Back" xml:space="preserve"><value>Kembali</value></data>
+  <data name="Back office" xml:space="preserve"><value>Back office</value></data>
+  <data name="Back to the guard screen" xml:space="preserve"><value>Kembali ke layar petugas</value></data>
+  <data name="Badge no." xml:space="preserve"><value>No. kartu</value></data>
+  <data name="Badge no. {0} is already used." xml:space="preserve"><value>No. kartu {0} sudah digunakan.</value></data>
+  <data name="Blocked" xml:space="preserve"><value>Diblokir</value></data>
+  <data name="By" xml:space="preserve"><value>Oleh</value></data>
+  <data name="Call first, register afterwards. Inform the security manager immediately for high or critical incidents." xml:space="preserve"><value>Telepon dulu, catat kemudian. Segera beri tahu manajer keamanan untuk insiden tingkat tinggi atau kritis.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Batal</value></data>
+  <data name="Change password" xml:space="preserve"><value>Ubah kata sandi</value></data>
+  <data name="Check in" xml:space="preserve"><value>Masuk</value></data>
+  <data name="Check out" xml:space="preserve"><value>Keluar</value></data>
+  <data name="Choose a CSV file first." xml:space="preserve"><value>Pilih file CSV terlebih dahulu.</value></data>
+  <data name="Choose a role." xml:space="preserve"><value>Pilih peran.</value></data>
+  <data name="Choose the internal contact person." xml:space="preserve"><value>Pilih penanggung jawab internal.</value></data>
+  <data name="Choose who is being visited." xml:space="preserve"><value>Pilih orang yang dikunjungi.</value></data>
+  <data name="Choose your own password before you continue." xml:space="preserve"><value>Pilih kata sandi Anda sendiri sebelum melanjutkan.</value></data>
+  <data name="Closed" xml:space="preserve"><value>Ditutup</value></data>
+  <data name="Column" xml:space="preserve"><value>Kolom</value></data>
+  <data name="Column {0} is missing. Use the template." xml:space="preserve"><value>Kolom {0} tidak ada. Gunakan templat.</value></data>
+  <data name="Company" xml:space="preserve"><value>Perusahaan</value></data>
+  <data name="Company / department" xml:space="preserve"><value>Perusahaan / bagian</value></data>
+  <data name="Company / host" xml:space="preserve"><value>Perusahaan / tuan rumah</value></data>
+  <data name="Confirm that the visitor has seen the privacy notice." xml:space="preserve"><value>Konfirmasi bahwa tamu telah membaca pemberitahuan privasi.</value></data>
+  <data name="Contact person (internal)" xml:space="preserve"><value>Penanggung jawab (internal)</value></data>
+  <data name="Contact person {0} is not an active employee." xml:space="preserve"><value>Penanggung jawab {0} bukan karyawan aktif.</value></data>
+  <data name="Contents" xml:space="preserve"><value>Daftar isi</value></data>
+  <data name="Contractor" xml:space="preserve"><value>Kontraktor</value></data>
+  <data name="Contractors" xml:space="preserve"><value>Kontraktor</value></data>
+  <data name="Contractors &amp; visitors inside" xml:space="preserve"><value>Kontraktor &amp; tamu di dalam</value></data>
+  <data name="Contractors and visitors who are still inside after this many hours are flagged as overstay on the guard screen. Employees are never flagged." xml:space="preserve"><value>Kontraktor dan tamu yang masih di dalam setelah jumlah jam ini ditandai melebihi waktu di layar petugas. Karyawan tidak pernah ditandai.</value></data>
+  <data name="Contractors need a &quot;valid until&quot; date." xml:space="preserve"><value>Kontraktor wajib memiliki tanggal "berlaku s/d".</value></data>
+  <data name="Contractors only; empty = next free number" xml:space="preserve"><value>Khusus kontraktor; kosong = nomor berikutnya yang tersedia</value></data>
+  <data name="Created" xml:space="preserve"><value>Dibuat</value></data>
+  <data name="Critical" xml:space="preserve"><value>Kritis</value></data>
+  <data name="Current password" xml:space="preserve"><value>Kata sandi saat ini</value></data>
+  <data name="Damage / technical failure" xml:space="preserve"><value>Kerusakan / gangguan teknis</value></data>
+  <data name="Date" xml:space="preserve"><value>Tanggal</value></data>
+  <data name="Date and time" xml:space="preserve"><value>Tanggal dan waktu</value></data>
+  <data name="Date as yyyy-mm-dd, e.g. 2026-01-01" xml:space="preserve"><value>Tanggal dalam format yyyy-mm-dd, mis. 2026-01-01</value></data>
+  <data name="Date as yyyy-mm-dd, e.g. 2027-06-30" xml:space="preserve"><value>Tanggal dalam format yyyy-mm-dd, mis. 2027-06-30</value></data>
+  <data name="Date in period" xml:space="preserve"><value>Tanggal dalam periode</value></data>
+  <data name="Day" xml:space="preserve"><value>Hari</value></data>
+  <data name="Deactivate people instead of deleting them, so their visit history stays complete." xml:space="preserve"><value>Nonaktifkan orang alih-alih menghapusnya, agar riwayat kunjungannya tetap lengkap.</value></data>
+  <data name="Deactivated" xml:space="preserve"><value>Dinonaktifkan</value></data>
+  <data name="Default: {0} hours" xml:space="preserve"><value>Bawaan: {0} jam</value></data>
+  <data name="Department" xml:space="preserve"><value>Bagian</value></data>
+  <data name="Department (employees only)" xml:space="preserve"><value>Bagian (khusus karyawan)</value></data>
+  <data name="Department / company" xml:space="preserve"><value>Bagian / perusahaan</value></data>
+  <data name="Describe what happened." xml:space="preserve"><value>Uraikan apa yang terjadi.</value></data>
+  <data name="Different people" xml:space="preserve"><value>Jumlah orang</value></data>
+  <data name="Download CSV template" xml:space="preserve"><value>Unduh templat CSV</value></data>
+  <data name="Download PDF" xml:space="preserve"><value>Unduh PDF</value></data>
+  <data name="Duration" xml:space="preserve"><value>Durasi</value></data>
+  <data name="Edit" xml:space="preserve"><value>Ubah</value></data>
+  <data name="Edit account" xml:space="preserve"><value>Ubah akun</value></data>
+  <data name="Edit person" xml:space="preserve"><value>Ubah data orang</value></data>
+  <data name="Emergencies and accidents" xml:space="preserve"><value>Keadaan darurat dan kecelakaan</value></data>
+  <data name="Emergency numbers Indonesia" xml:space="preserve"><value>Nomor darurat Indonesia</value></data>
+  <data name="Emergency services called" xml:space="preserve"><value>Layanan darurat yang dihubungi</value></data>
+  <data name="Employee" xml:space="preserve"><value>Karyawan</value></data>
+  <data name="Employee or Contractor" xml:space="preserve"><value>Employee atau Contractor</value></data>
+  <data name="Employees" xml:space="preserve"><value>Karyawan</value></data>
+  <data name="Employees and contractors" xml:space="preserve"><value>Karyawan dan kontraktor</value></data>
+  <data name="Employees inside" xml:space="preserve"><value>Karyawan di dalam</value></data>
+  <data name="Enter a new password." xml:space="preserve"><value>Isi kata sandi baru.</value></data>
+  <data name="Enter a number of hours between 1 and 72." xml:space="preserve"><value>Isi jumlah jam antara 1 dan 72.</value></data>
+  <data name="Enter a password." xml:space="preserve"><value>Isi kata sandi.</value></data>
+  <data name="Enter a user name." xml:space="preserve"><value>Isi nama pengguna.</value></data>
+  <data name="Enter the company." xml:space="preserve"><value>Isi nama perusahaan.</value></data>
+  <data name="Enter the date and time." xml:space="preserve"><value>Isi tanggal dan waktu.</value></data>
+  <data name="Enter the department." xml:space="preserve"><value>Isi bagian.</value></data>
+  <data name="Enter the full name." xml:space="preserve"><value>Isi nama lengkap.</value></data>
+  <data name="Enter the location." xml:space="preserve"><value>Isi lokasi.</value></data>
+  <data name="Enter the number of hours." xml:space="preserve"><value>Isi jumlah jam.</value></data>
+  <data name="Enter your current password." xml:space="preserve"><value>Isi kata sandi Anda saat ini.</value></data>
+  <data name="Enter your password." xml:space="preserve"><value>Isi kata sandi Anda.</value></data>
+  <data name="Enter your user name." xml:space="preserve"><value>Isi nama pengguna Anda.</value></data>
+  <data name="Entry and exit report" xml:space="preserve"><value>Laporan keluar-masuk</value></data>
+  <data name="Error" xml:space="preserve"><value>Kesalahan</value></data>
+  <data name="Evacuation" xml:space="preserve"><value>Evakuasi</value></data>
+  <data name="Evacuation drill" xml:space="preserve"><value>Latihan evakuasi</value></data>
+  <data name="Evacuation list" xml:space="preserve"><value>Daftar evakuasi</value></data>
+  <data name="Every guard signs in with their own account, so each check-in and incident shows who registered it." xml:space="preserve"><value>Setiap petugas masuk dengan akunnya sendiri, sehingga setiap pencatatan dan insiden menunjukkan siapa yang mencatatnya.</value></data>
+  <data name="Expired passes are not set here: they follow each contractor&#x27;s &quot;valid until&quot; date in Registrations." xml:space="preserve"><value>Pas kedaluwarsa tidak diatur di sini: mengikuti tanggal "berlaku s/d" setiap kontraktor di Pendaftaran.</value></data>
+  <data name="Expired, blocked or not yet valid" xml:space="preserve"><value>Kedaluwarsa, diblokir atau belum berlaku</value></data>
+  <data name="Export report" xml:space="preserve"><value>Ekspor laporan</value></data>
+  <data name="Export report (PDF)" xml:space="preserve"><value>Ekspor laporan (PDF)</value></data>
+  <data name="Facilities" xml:space="preserve"><value>Fasilitas</value></data>
+  <data name="Filled in automatically; change it if the card has another number." xml:space="preserve"><value>Diisi otomatis; ubah jika kartu memiliki nomor lain.</value></data>
+  <data name="Fire / smoke" xml:space="preserve"><value>Kebakaran / asap</value></data>
+  <data name="Fire brigade" xml:space="preserve"><value>Pemadam kebakaran</value></data>
+  <data name="First aid given, area closed off, evacuation started…" xml:space="preserve"><value>Pertolongan pertama, area ditutup, evakuasi dimulai…</value></data>
+  <data name="Follow-up log" xml:space="preserve"><value>Catatan tindak lanjut</value></data>
+  <data name="For security you are signed out automatically after 4 hours. Forgot your password? Ask the back office to set a new one." xml:space="preserve"><value>Demi keamanan Anda otomatis keluar setelah 4 jam. Lupa kata sandi? Minta back office untuk membuat yang baru.</value></data>
+  <data name="Full name" xml:space="preserve"><value>Nama lengkap</value></data>
+  <data name="Full name of an active employee (may also be in the same file)" xml:space="preserve"><value>Nama lengkap karyawan aktif (boleh juga ada di file yang sama)</value></data>
+  <data name="Gate Register" xml:space="preserve"><value>Registrasi Keluar-Masuk</value></data>
+  <data name="Generated {0} by {1}" xml:space="preserve"><value>Dibuat {0} oleh {1}</value></data>
+  <data name="Guard" xml:space="preserve"><value>Petugas</value></data>
+  <data name="Guard accounts" xml:space="preserve"><value>Akun petugas</value></data>
+  <data name="Guard screen" xml:space="preserve"><value>Layar petugas</value></data>
+  <data name="Guard: guard screen, visitors, incidents, reports. Admin: also the back office." xml:space="preserve"><value>Petugas: layar petugas, tamu, insiden, laporan. Admin: juga back office.</value></data>
+  <data name="Head of mission / management" xml:space="preserve"><value>Kepala perwakilan / manajemen</value></data>
+  <data name="Help" xml:space="preserve"><value>Bantuan</value></data>
+  <data name="High" xml:space="preserve"><value>Tinggi</value></data>
+  <data name="Host / manager of person" xml:space="preserve"><value>Tuan rumah / atasan orang tsb.</value></data>
+  <data name="ID type &amp; last 4 digits" xml:space="preserve"><value>Jenis identitas &amp; 4 digit terakhir</value></data>
+  <data name="IN" xml:space="preserve"><value>MASUK</value></data>
+  <data name="INCIDENT" xml:space="preserve"><value>INSIDEN</value></data>
+  <data name="Import" xml:space="preserve"><value>Impor</value></data>
+  <data name="Import complete: {0} added, {1} updated." xml:space="preserve"><value>Impor selesai: {0} ditambahkan, {1} diperbarui.</value></data>
+  <data name="Import employees and contractors (CSV)" xml:space="preserve"><value>Impor karyawan dan kontraktor (CSV)</value></data>
+  <data name="In" xml:space="preserve"><value>Masuk</value></data>
+  <data name="In since" xml:space="preserve"><value>Masuk sejak</value></data>
+  <data name="Incident" xml:space="preserve"><value>Insiden</value></data>
+  <data name="Incident report (PDF)" xml:space="preserve"><value>Laporan insiden (PDF)</value></data>
+  <data name="Incident {0} registered. Inform the security manager now." xml:space="preserve"><value>Insiden {0} dicatat. Beri tahu manajer keamanan sekarang.</value></data>
+  <data name="Incident {0} saved." xml:space="preserve"><value>Insiden {0} tersimpan.</value></data>
+  <data name="Incidents" xml:space="preserve"><value>Insiden</value></data>
+  <data name="Informed" xml:space="preserve"><value>Diberitahu</value></data>
+  <data name="Inside" xml:space="preserve"><value>Di dalam</value></data>
+  <data name="Inside now" xml:space="preserve"><value>Di dalam sekarang</value></data>
+  <data name="Last sign-in" xml:space="preserve"><value>Terakhir masuk</value></data>
+  <data name="Line {0}: {1}" xml:space="preserve"><value>Baris {0}: {1}</value></data>
+  <data name="Location" xml:space="preserve"><value>Lokasi</value></data>
+  <data name="Locked" xml:space="preserve"><value>Terkunci</value></data>
+  <data name="Low" xml:space="preserve"><value>Rendah</value></data>
+  <data name="Medical / injury" xml:space="preserve"><value>Medis / cedera</value></data>
+  <data name="Medical details are personal health data: record only what is needed and limit who can read it." xml:space="preserve"><value>Data medis adalah data kesehatan pribadi: catat seperlunya dan batasi siapa yang dapat membacanya.</value></data>
+  <data name="Medium" xml:space="preserve"><value>Sedang</value></data>
+  <data name="Meeting, delivery, interview…" xml:space="preserve"><value>Rapat, pengiriman, wawancara…</value></data>
+  <data name="Month" xml:space="preserve"><value>Bulan</value></data>
+  <data name="Must choose a new password at first login" xml:space="preserve"><value>Wajib memilih kata sandi baru saat pertama kali masuk</value></data>
+  <data name="Name" xml:space="preserve"><value>Nama</value></data>
+  <data name="Names, separated by commas (also people who are not registered)" xml:space="preserve"><value>Nama, dipisahkan dengan koma (juga orang yang tidak terdaftar)</value></data>
+  <data name="Never write down the full ID number." xml:space="preserve"><value>Jangan pernah mencatat nomor identitas lengkap.</value></data>
+  <data name="New account" xml:space="preserve"><value>Akun baru</value></data>
+  <data name="New contractor" xml:space="preserve"><value>Kontraktor baru</value></data>
+  <data name="New employee" xml:space="preserve"><value>Karyawan baru</value></data>
+  <data name="New password" xml:space="preserve"><value>Kata sandi baru</value></data>
+  <data name="New temporary password" xml:space="preserve"><value>Kata sandi sementara baru</value></data>
+  <data name="New temporary password set for {0}." xml:space="preserve"><value>Kata sandi sementara baru dibuat untuk {0}.</value></data>
+  <data name="No" xml:space="preserve"><value>Tidak</value></data>
+  <data name="No access" xml:space="preserve"><value>Tidak ada akses</value></data>
+  <data name="No incidents in this period." xml:space="preserve"><value>Tidak ada insiden dalam periode ini.</value></data>
+  <data name="No incidents match these filters." xml:space="preserve"><value>Tidak ada insiden yang cocok dengan filter ini.</value></data>
+  <data name="No movements in the last 24 hours." xml:space="preserve"><value>Tidak ada pergerakan dalam 24 jam terakhir.</value></data>
+  <data name="No people match these filters." xml:space="preserve"><value>Tidak ada orang yang cocok dengan filter ini.</value></data>
+  <data name="No visits in this period." xml:space="preserve"><value>Tidak ada kunjungan dalam periode ini.</value></data>
+  <data name="No." xml:space="preserve"><value>No.</value></data>
+  <data name="Nobody is checked in." xml:space="preserve"><value>Tidak ada orang yang tercatat masuk.</value></data>
+  <data name="Nobody matches this search." xml:space="preserve"><value>Tidak ada yang cocok dengan pencarian ini.</value></data>
+  <data name="None" xml:space="preserve"><value>Tidak ada</value></data>
+  <data name="Not yet valid" xml:space="preserve"><value>Belum berlaku</value></data>
+  <data name="Note for guards" xml:space="preserve"><value>Catatan untuk petugas</value></data>
+  <data name="Nothing was imported. Correct these rows and upload the file again:" xml:space="preserve"><value>Tidak ada yang diimpor. Perbaiki baris berikut dan unggah file lagi:</value></data>
+  <data name="OPEN EMERGENCY" xml:space="preserve"><value>KEADAAN DARURAT TERBUKA</value></data>
+  <data name="OUT" xml:space="preserve"><value>KELUAR</value></data>
+  <data name="On premises now" xml:space="preserve"><value>Di lokasi sekarang</value></data>
+  <data name="Only back-office users (security manager, HR) can open this screen. Deactivate people instead of deleting them, so their visit history stays complete." xml:space="preserve"><value>Hanya pengguna back office (manajer keamanan, HR) yang dapat membuka layar ini. Nonaktifkan orang alih-alih menghapusnya, agar riwayat kunjungannya tetap lengkap.</value></data>
+  <data name="Open" xml:space="preserve"><value>Terbuka</value></data>
+  <data name="Organisation" xml:space="preserve"><value>Organisasi / instansi</value></data>
+  <data name="Other" xml:space="preserve"><value>Lainnya</value></data>
+  <data name="Out" xml:space="preserve"><value>Keluar</value></data>
+  <data name="Outside" xml:space="preserve"><value>Di luar</value></data>
+  <data name="Overstay alert after (hours)" xml:space="preserve"><value>Peringatan melebihi waktu setelah (jam)</value></data>
+  <data name="Page" xml:space="preserve"><value>Halaman</value></data>
+  <data name="Pass expired" xml:space="preserve"><value>Pas kedaluwarsa</value></data>
+  <data name="Pass valid until" xml:space="preserve"><value>Pas berlaku s/d</value></data>
+  <data name="Password" xml:space="preserve"><value>Kata sandi</value></data>
+  <data name="People" xml:space="preserve"><value>Orang</value></data>
+  <data name="People in this list can be checked in and out with one tap on the guard screen." xml:space="preserve"><value>Orang dalam daftar ini dapat dicatat masuk dan keluar dengan satu ketukan di layar petugas.</value></data>
+  <data name="People involved" xml:space="preserve"><value>Orang yang terlibat</value></data>
+  <data name="Period" xml:space="preserve"><value>Periode</value></data>
+  <data name="Person not found." xml:space="preserve"><value>Orang tidak ditemukan.</value></data>
+  <data name="Phone" xml:space="preserve"><value>Telepon</value></data>
+  <data name="Police" xml:space="preserve"><value>Polisi</value></data>
+  <data name="Print" xml:space="preserve"><value>Cetak</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Keperluan</value></data>
+  <data name="Recent activity" xml:space="preserve"><value>Aktivitas terbaru</value></data>
+  <data name="Register walk-in visitor" xml:space="preserve"><value>Daftarkan tamu tanpa janji</value></data>
+  <data name="Registered" xml:space="preserve"><value>Dicatat</value></data>
+  <data name="Registered employees and contractors" xml:space="preserve"><value>Karyawan dan kontraktor terdaftar</value></data>
+  <data name="Registrations" xml:space="preserve"><value>Pendaftaran</value></data>
+  <data name="Repeat new password" xml:space="preserve"><value>Ulangi kata sandi baru</value></data>
+  <data name="Repeat password" xml:space="preserve"><value>Ulangi kata sandi</value></data>
+  <data name="Report emergency / accident" xml:space="preserve"><value>Laporkan keadaan darurat / kecelakaan</value></data>
+  <data name="Reported by" xml:space="preserve"><value>Dilaporkan oleh</value></data>
+  <data name="Reports" xml:space="preserve"><value>Laporan</value></data>
+  <data name="Required" xml:space="preserve"><value>Wajib</value></data>
+  <data name="Restore default" xml:space="preserve"><value>Kembalikan bawaan</value></data>
+  <data name="Role" xml:space="preserve"><value>Peran</value></data>
+  <data name="Save" xml:space="preserve"><value>Simpan</value></data>
+  <data name="Save the file from Excel as CSV (UTF-8). Separator ; or , both work. If any row has an error, nothing is imported." xml:space="preserve"><value>Simpan file dari Excel sebagai CSV (UTF-8). Pemisah ; atau , keduanya bisa. Jika ada baris yang salah, tidak ada yang diimpor.</value></data>
+  <data name="Search" xml:space="preserve"><value>Cari</value></data>
+  <data name="Search name, company or badge no." xml:space="preserve"><value>Cari nama, perusahaan atau no. kartu</value></data>
+  <data name="Search name, department, company or badge no." xml:space="preserve"><value>Cari nama, bagian, perusahaan atau no. kartu</value></data>
+  <data name="Search number, location, person or description" xml:space="preserve"><value>Cari nomor, lokasi, orang atau uraian</value></data>
+  <data name="Security manager" xml:space="preserve"><value>Manajer keamanan</value></data>
+  <data name="Security threat" xml:space="preserve"><value>Ancaman keamanan</value></data>
+  <data name="Set a new temporary password" xml:space="preserve"><value>Buat kata sandi sementara baru</value></data>
+  <data name="Set password" xml:space="preserve"><value>Simpan kata sandi</value></data>
+  <data name="Settings" xml:space="preserve"><value>Pengaturan</value></data>
+  <data name="Settings saved." xml:space="preserve"><value>Pengaturan tersimpan.</value></data>
+  <data name="Severity" xml:space="preserve"><value>Tingkat</value></data>
+  <data name="Show" xml:space="preserve"><value>Tampilkan</value></data>
+  <data name="Sign in" xml:space="preserve"><value>Masuk akun</value></data>
+  <data name="Sign in with your own guard account." xml:space="preserve"><value>Masuk dengan akun petugas Anda sendiri.</value></data>
+  <data name="Sign out" xml:space="preserve"><value>Keluar akun</value></data>
+  <data name="Something went wrong." xml:space="preserve"><value>Terjadi kesalahan.</value></data>
+  <data name="Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Still inside" xml:space="preserve"><value>Masih di dalam</value></data>
+  <data name="Temporary password" xml:space="preserve"><value>Kata sandi sementara</value></data>
+  <data name="The current password is wrong." xml:space="preserve"><value>Kata sandi saat ini salah.</value></data>
+  <data name="The file has more than {0} rows. Split it into smaller files." xml:space="preserve"><value>File berisi lebih dari {0} baris. Bagi menjadi beberapa file yang lebih kecil.</value></data>
+  <data name="The file has no rows to import." xml:space="preserve"><value>File tidak berisi baris untuk diimpor.</value></data>
+  <data name="The file is empty." xml:space="preserve"><value>File kosong.</value></data>
+  <data name="The file must be a .csv file. In Excel use File &gt; Save As &gt; CSV." xml:space="preserve"><value>File harus berformat .csv. Di Excel gunakan File &gt; Save As &gt; CSV.</value></data>
+  <data name="The guard must choose their own password at the next sign-in." xml:space="preserve"><value>Petugas wajib memilih kata sandinya sendiri saat masuk berikutnya.</value></data>
+  <data name="The password must be at least {0} characters." xml:space="preserve"><value>Kata sandi minimal {0} karakter.</value></data>
+  <data name="The password must contain a digit (0-9)." xml:space="preserve"><value>Kata sandi harus berisi angka (0-9).</value></data>
+  <data name="The password must contain a lower-case letter (a-z)." xml:space="preserve"><value>Kata sandi harus berisi huruf kecil (a-z).</value></data>
+  <data name="The password must contain an upper-case letter (A-Z)." xml:space="preserve"><value>Kata sandi harus berisi huruf besar (A-Z).</value></data>
+  <data name="The two passwords are not the same." xml:space="preserve"><value>Kedua kata sandi tidak sama.</value></data>
+  <data name="There is more than one employee called {0}." xml:space="preserve"><value>Ada lebih dari satu karyawan bernama {0}.</value></data>
+  <data name="This account has been deactivated. Contact the back office." xml:space="preserve"><value>Akun ini telah dinonaktifkan. Hubungi back office.</value></data>
+  <data name="This is the last active admin account. Make another account admin first." xml:space="preserve"><value>Ini adalah akun admin aktif terakhir. Jadikan akun lain admin terlebih dahulu.</value></data>
+  <data name="This person appears more than once in the file (line {0})." xml:space="preserve"><value>Orang ini muncul lebih dari satu kali dalam file (baris {0}).</value></data>
+  <data name="Time on premises per person" xml:space="preserve"><value>Waktu di lokasi per orang</value></data>
+  <data name="Times in hours:minutes. Visits that are still open are counted until now." xml:space="preserve"><value>Waktu dalam jam:menit. Kunjungan yang masih terbuka dihitung sampai sekarang.</value></data>
+  <data name="Too many wrong passwords. The account is locked for 15 minutes." xml:space="preserve"><value>Terlalu banyak kata sandi salah. Akun dikunci selama 15 menit.</value></data>
+  <data name="Total time" xml:space="preserve"><value>Total waktu</value></data>
+  <data name="Try again. If the problem continues, contact IT." xml:space="preserve"><value>Coba lagi. Jika masalah berlanjut, hubungi IT.</value></data>
+  <data name="Type" xml:space="preserve"><value>Jenis</value></data>
+  <data name="Type must be Employee or Contractor." xml:space="preserve"><value>Type harus Employee atau Contractor.</value></data>
+  <data name="Unauthorised entry" xml:space="preserve"><value>Masuk tanpa izin</value></data>
+  <data name="Unlock now" xml:space="preserve"><value>Buka kunci sekarang</value></data>
+  <data name="Update" xml:space="preserve"><value>Perkembangan</value></data>
+  <data name="Use 3-50 letters, digits, dots, dashes or underscores." xml:space="preserve"><value>Gunakan 3-50 huruf, angka, titik, tanda hubung atau garis bawah.</value></data>
+  <data name="User name" xml:space="preserve"><value>Nama pengguna</value></data>
+  <data name="User name {0} is already used." xml:space="preserve"><value>Nama pengguna {0} sudah digunakan.</value></data>
+  <data name="User name {0} is not valid. Use letters, digits, dots, dashes or underscores." xml:space="preserve"><value>Nama pengguna {0} tidak valid. Gunakan huruf, angka, titik, tanda hubung atau garis bawah.</value></data>
+  <data name="Valid" xml:space="preserve"><value>Berlaku</value></data>
+  <data name="Valid from" xml:space="preserve"><value>Berlaku dari</value></data>
+  <data name="Valid until" xml:space="preserve"><value>Berlaku s/d</value></data>
+  <data name="Vehicle accident" xml:space="preserve"><value>Kecelakaan kendaraan</value></data>
+  <data name="View" xml:space="preserve"><value>Lihat</value></data>
+  <data name="View incident" xml:space="preserve"><value>Lihat insiden</value></data>
+  <data name="Visit not found." xml:space="preserve"><value>Kunjungan tidak ditemukan.</value></data>
+  <data name="Visiting" xml:space="preserve"><value>Mengunjungi</value></data>
+  <data name="Visitor" xml:space="preserve"><value>Tamu</value></data>
+  <data name="Visitor badge no." xml:space="preserve"><value>No. kartu tamu</value></data>
+  <data name="Visitor has seen the privacy notice" xml:space="preserve"><value>Tamu telah membaca pemberitahuan privasi</value></data>
+  <data name="Visitors" xml:space="preserve"><value>Tamu</value></data>
+  <data name="Visits" xml:space="preserve"><value>Kunjungan</value></data>
+  <data name="Walk-in visitor" xml:space="preserve"><value>Tamu tanpa janji</value></data>
+  <data name="Week" xml:space="preserve"><value>Minggu</value></data>
+  <data name="Week {0} {1}" xml:space="preserve"><value>Minggu ke-{0} {1}</value></data>
+  <data name="What happened?" xml:space="preserve"><value>Apa yang terjadi?</value></data>
+  <data name="What to fill in" xml:space="preserve"><value>Yang diisi</value></data>
+  <data name="Wrong user name or password." xml:space="preserve"><value>Nama pengguna atau kata sandi salah.</value></data>
+  <data name="Year" xml:space="preserve"><value>Tahun</value></data>
+  <data name="Yes" xml:space="preserve"><value>Ya</value></data>
+  <data name="Yes or No (empty = Yes); No = blocked" xml:space="preserve"><value>Yes atau No (kosong = Yes); No = diblokir</value></data>
+  <data name="You cannot remove your own admin role or deactivate your own account." xml:space="preserve"><value>Anda tidak dapat menghapus peran admin Anda sendiri atau menonaktifkan akun Anda sendiri.</value></data>
+  <data name="Your account does not have access to this page. Ask an admin if you need it." xml:space="preserve"><value>Akun Anda tidak memiliki akses ke halaman ini. Minta admin jika Anda membutuhkannya.</value></data>
+  <data name="Your password has been changed." xml:space="preserve"><value>Kata sandi Anda telah diubah.</value></data>
+  <data name="ambulance" xml:space="preserve"><value>ambulans</value></data>
+  <data name="badge scan" xml:space="preserve"><value>pindai kartu</value></data>
+  <data name="fire brigade" xml:space="preserve"><value>pemadam kebakaran</value></data>
+  <data name="general" xml:space="preserve"><value>umum</value></data>
+  <data name="manual" xml:space="preserve"><value>manual</value></data>
+  <data name="no end date" xml:space="preserve"><value>tanpa batas</value></data>
+  <data name="overstay" xml:space="preserve"><value>melebihi waktu</value></data>
+  <data name="police" xml:space="preserve"><value>polisi</value></data>
+  <data name="still inside" xml:space="preserve"><value>masih di dalam</value></data>
+  <data name="valid from" xml:space="preserve"><value>berlaku dari</value></data>
+  <data name="visiting {0}" xml:space="preserve"><value>mengunjungi {0}</value></data>
+  <data name="walk-in" xml:space="preserve"><value>tamu tanpa janji</value></data>
+  <data name="{0} checked in." xml:space="preserve"><value>{0} tercatat masuk.</value></data>
+  <data name="{0} checked out." xml:space="preserve"><value>{0} tercatat keluar.</value></data>
+  <data name="{0} h {1} m" xml:space="preserve"><value>{0} j {1} m</value></data>
+  <data name="{0} incidents" xml:space="preserve"><value>{0} insiden</value></data>
+  <data name="{0} is already inside." xml:space="preserve"><value>{0} sudah berada di dalam.</value></data>
+  <data name="{0} is not a valid date in column {1}. Use yyyy-mm-dd, e.g. 2026-12-31." xml:space="preserve"><value>{0} bukan tanggal yang valid di kolom {1}. Gunakan yyyy-mm-dd, mis. 2026-12-31.</value></data>
+  <data name="{0} min" xml:space="preserve"><value>{0} mnt</value></data>
+  <data name="{0} open · {1} in total" xml:space="preserve"><value>{0} terbuka · {1} total</value></data>
+  <data name="{0} saved." xml:space="preserve"><value>{0} tersimpan.</value></data>
+  <data name="{0} visits" xml:space="preserve"><value>{0} kunjungan</value></data>
+  <data name="{0} was already checked out." xml:space="preserve"><value>{0} sudah tercatat keluar.</value></data>
+  <data name="{0}: {1}. Do not admit; call the supervisor." xml:space="preserve"><value>{0}: {1}. Jangan izinkan masuk; hubungi supervisor.</value></data>
+</root>

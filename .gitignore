@@ -1,0 +1,26 @@
+# Visual Studio / build output
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+
+# Restored client libraries (LibMan restores them on build)
+**/wwwroot/lib/
+
+# Local SQLite database and data-protection keys
+**/App_Data/
+
+# Publish profiles (Azure subscription and resource details of this deployment)
+**/PublishProfiles/
+
+# Local secrets
+.env
+.env.*
+secrets.dev.yaml
+*.pfx
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal

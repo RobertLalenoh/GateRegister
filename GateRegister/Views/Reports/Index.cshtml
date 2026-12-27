@@ -1,0 +1,52 @@
+@* Report screen: choose period, date and people; the preview shows the period and the number of visits and
+   incidents. The PDF contains both (the People filter applies to visits only).
+   Changing anything reloads the page (auto-submit GET form); "Download PDF" is a link to ReportsController.Pdf
+   with the same choices in the query string. *@
+@model ReportViewModel
+@{
+    ViewData["Title"] = L["Reports"].Value;
+    var types = new (PersonType? Value, string Label)[] { (null, "All"), (PersonType.Employee, "Employees"), (PersonType.Contractor, "Contractors"), (PersonType.Visitor, "Visitors") };
+}
+<div class="form-page">
+    <h1 class="fs-3 mb-3">@L["Export report"]</h1>
+    <form method="get" class="card shadow-sm card-body" data-autosubmit>
+        <div class="form-label">@L["Period"]</div>
+        <div class="btn-group w-100 period mb-3" role="group">
+            @foreach (var p in Enum.GetValues<ReportPeriod>())
+            {
+                <input type="radio" class="btn-check" name="period" id="p-@p" value="@p" checked="@(Model.Period == p)" />
+                <label class="btn btn-outline-secondary" for="p-@p">@L[Labels.Of(p)]</label>
+            }
+        </div>
+        <div class="row g-3">
+            <div class="col-sm-6">
+                <label class="form-label" for="date">@L["Date in period"]</label>
+                <input class="form-control" type="date" id="date" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" required />
+            </div>
+            <div class="col-sm-6">
+                <label class="form-label" for="type">@L["People"]</label>
+                <select class="form-select" id="type" name="type">
+                    @foreach (var t in types) { <option value="@(t.Value?.ToString() ?? "")" selected="@(Model.Type == t.Value)">@L[t.Label]</option> }
+                </select>
+            </div>
+        </div>
+        <noscript><button type="submit" class="btn btn-dark mt-3">@L["Show"]</button></noscript>
+
+        <div class="preview my-3">
+            <strong>@Model.PeriodLabel</strong><br />
+            @(Model.VisitCount == 0 ? L["No visits in this period."] : L["{0} visits", Model.VisitCount])
+            · @(Model.IncidentCount == 0 ? L["No incidents in this period."] : L["{0} incidents", Model.IncidentCount])
+        </div>
+
+        <div class="d-flex justify-content-end">
+            @if (Model.VisitCount > 0 || Model.IncidentCount > 0)
+            {
+                <a class="btn btn-dark toggle" asp-action="Pdf" asp-route-period="@Model.Period" asp-route-date="@Model.Date.ToString("yyyy-MM-dd")" asp-route-type="@Model.Type">@L["Download PDF"]</a>
+            }
+            else
+            {
+                <button type="button" class="btn btn-dark toggle" disabled>@L["Download PDF"]</button>
+            }
+        </div>
+    </form>
+</div>

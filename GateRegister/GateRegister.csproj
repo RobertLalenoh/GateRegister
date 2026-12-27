@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- .NET 11 (STS, Nov 2026). For the LTS release use net10.0 and the 10.0.x packages. -->
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>GateRegister</RootNamespace>
+
+    <!-- Visual Studio: right-click the project > Manage User Secrets (local settings outside the project). -->
+    <UserSecretsId>5a5ba984-b8ae-41dc-9668-af19bc3a2b51</UserSecretsId>
+
+    <!-- Visual Studio container tools: Linux container, Docker build context = the solution folder. -->
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    <DockerfileContext>..</DockerfileContext>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Database: SQLite through Entity Framework Core -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+
+    <!-- PDF generation. Check the QuestPDF licence terms for your organisation. -->
+    <PackageReference Include="QuestPDF" Version="2025.7.0" />
+
+    <!-- Restores Bootstrap (libman.json) automatically on every build, also inside Docker. -->
+    <PackageReference Include="Microsoft.Web.LibraryManager.Build" Version="3.*" />
+
+    <!-- Enables the "Container (Dockerfile)" launch profile in Visual Studio. -->
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.*" />
+  </ItemGroup>
+
+  <!-- The user manual (Help page), built into the app so it works the same locally and in Docker.
+       WithCulture="false": without it, MSBuild reads ".id" / ".en" in a file name as a language and moves
+       the file into a separate satellite assembly. LogicalName gives each file a fixed resource name. -->
+  <ItemGroup>
+    <None Remove="Help\*.md" />
+    <EmbeddedResource Include="Help\*.md" WithCulture="false" LogicalName="Help.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

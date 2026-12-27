@@ -1,0 +1,83 @@
+@* The layout is the frame around every page: <head>, logo bar, blue top bar, emergency banner,
+   message area and scripts. Each view's own HTML is inserted where RenderBody() is called. *@
+@inject Microsoft.Extensions.Configuration.IConfiguration Config
+@{
+    @* C# code block: runs on the server before the HTML is produced.
+       lang = current language ("en"/"id").
+       returnUrl = current page, so the language switch can come back here.
+       Active() returns "active" for the tab of the current controller (highlighted button). *@
+    var lang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var returnUrl = Context.Request.PathBase + Context.Request.Path + Context.Request.QueryString;
+    string Active(params string[] c) => c.Contains(controller) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="@lang">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · @L["Gate Register"]</title>
+    @* ~/ = the wwwroot folder. Bootstrap first, then our own site.css which overrides its colours.
+       asp-append-version adds ?v=hash so browsers load a new version after a change. *@
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @* Small icon in the browser tab: the eagle head from the logo. *@
+    <link rel="icon" type="image/png" href="~/img/favicon.png" asp-append-version="true" />
+</head>
+<body>
+    @* White logo bar with the Eagle's Nest logo, centred. The image is wwwroot/img/eagles-nest.png;
+       the logo links to the guard screen. alt = text for screen readers and when the image cannot load. *@
+    <div class="logobar">
+        <a class="logo-link" asp-controller="Home" asp-action="Index">
+            <img src="~/img/eagles-nest.png" asp-append-version="true" alt="@Config["Site:Organisation"]" class="logo" />
+        </a>
+    </div>
+
+    @* Dark-blue bar. Bootstrap utility classes: d-flex = flexbox row, flex-wrap = wrap on small screens,
+       gap-3 = spacing between items, ms-auto = push the rest to the right. *@
+    <header class="topbar px-3 py-2">
+        <nav class="container-fluid d-flex flex-wrap align-items-center gap-3">
+            <a class="app-name fs-4 text-white text-decoration-none" asp-controller="Home" asp-action="Index">@L["Gate Register"]</a>
+            <span class="badge bg-light text-dark rounded-0">@Config["Site:PostName"]</span>
+            @* Navigation. asp-controller/asp-action are tag helpers that generate the correct href,
+               e.g. /Incidents. *@
+            <div class="btn-group views flex-wrap" role="group">
+                <a class="btn btn-sm btn-outline-light @Active("Home")" asp-controller="Home" asp-action="Index">@L["Guard screen"]</a>
+                <a class="btn btn-sm btn-outline-light @Active("Incidents")" asp-controller="Incidents" asp-action="Index">@L["Incidents"]</a>
+                <a class="btn btn-sm btn-outline-light @Active("Reports")" asp-controller="Reports" asp-action="Index">@L["Reports"]</a>
+                <a class="btn btn-sm btn-outline-light @Active("People")" asp-controller="People" asp-action="Index">@L["Registrations"]</a>
+                <a class="btn btn-sm btn-outline-light @Active("Settings")" asp-controller="Settings" asp-action="Index">@L["Settings"]</a>
+                <a class="btn btn-sm btn-outline-light @Active("Help")" asp-controller="Help" asp-action="Index">@L["Help"]</a>
+            </div>
+            <div class="ms-auto d-flex flex-wrap align-items-center gap-3">
+                <span class="clock" id="clock" data-tz="@Config["Site:TimeZone"]">@Clock.Now.ToString("HH:mm")</span>
+                @* Language switch: a small form. The clicked button sends culture=en or culture=id.
+                   The form tag helper adds the hidden anti-forgery token automatically. *@
+                <form asp-controller="Culture" asp-action="Set" method="post" class="btn-group lang" aria-label="Language / Bahasa">
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <button type="submit" name="culture" value="en" lang="en" class="btn btn-sm btn-outline-light @(lang == "en" ? "active" : "")">EN</button>
+                    <button type="submit" name="culture" value="id" lang="id" class="btn btn-sm btn-outline-light @(lang == "id" ? "active" : "")">ID</button>
+                </form>
+            </div>
+        </nav>
+    </header>
+
+    @* Red bar while a serious incident is open (see Components/EmergencyBannerViewComponent.cs). *@
+    @await Component.InvokeAsync("EmergencyBanner")
+
+    <main class="container-fluid py-3 px-3 px-lg-4">
+        @* One-time message set by a controller with Flash(...), e.g. "Budi Santoso checked in." *@
+        @if (TempData["Message"] is string message)
+        {
+            <div class="alert alert-@(TempData["MessageType"] ?? "success") rounded-0" role="status">@message</div>
+        }
+        @* The content of the current view goes here. *@
+        @RenderBody()
+    </main>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @* Views can add page-specific scripts with @section Scripts { ... }. *@
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,40 @@
+@* Evacuation list: everyone with an open visit. Printable: the print styles in site.css hide the
+   header, and d-print-none hides the buttons. The empty square per row is for ticking off on paper. *@
+@model List<Visit>
+@{
+    ViewData["Title"] = L["Evacuation list"].Value;
+}
+<div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+    <div>
+        <h1 class="fs-3 mb-1">@L["On premises now"]: @Model.Count</h1>
+        <p class="text-body-secondary mb-0">@Clock.Now.ToString("f")</p>
+    </div>
+    <div class="ms-auto d-flex gap-2 d-print-none">
+        <button type="button" class="btn btn-lg btn-dark" onclick="window.print()">@L["Print"]</button>
+        <a class="btn btn-lg btn-outline-secondary rounded-0" asp-action="Index">@L["Back"]</a>
+    </div>
+</div>
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-striped bo-table mb-0">
+            <thead><tr><th class="check-col">✓</th><th>@L["Name"]</th><th>@L["Type"]</th><th>@L["Company / host"]</th><th>@L["Badge no."]</th><th>@L["In since"]</th></tr></thead>
+            <tbody>
+                @foreach (var v in Model)
+                {
+                    <tr>
+                        <td class="check-col"><span class="tick-box"></span></td>
+                        <td><strong>@v.Name</strong></td>
+                        <td>@L[Labels.Of(v.PersonType)]</td>
+                        <td>@Format.OrgLine(v.Organisation, v.HostName, L)</td>
+                        <td>@(v.BadgeNo ?? v.VisitorBadgeNo)</td>
+                        <td class="since">@Clock.ToLocal(v.CheckInUtc).ToString("HH:mm")</td>
+                    </tr>
+                }
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="6" class="text-center text-body-secondary py-4">@L["Nobody is checked in."]</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

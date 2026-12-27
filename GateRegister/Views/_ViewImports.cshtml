@@ -1,0 +1,13 @@
+@* _ViewImports applies to every view in this folder and below:
+   @using  = C# namespaces available in all views (no full names needed),
+   @inject = services every view can use: L (translations) and Clock (Jakarta time),
+   @addTagHelper = enables tag helpers like asp-for, asp-action, asp-items on HTML elements. *@
+@using GateRegister
+@using GateRegister.Models
+@using GateRegister.ViewModels
+@using GateRegister.Services
+@using Microsoft.Extensions.Localization
+@using Microsoft.AspNetCore.Authorization
+@inject IStringLocalizer<SharedResource> L
+@inject SiteClock Clock
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers

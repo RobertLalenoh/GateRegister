@@ -1,0 +1,84 @@
+@model SettingsViewModel
+@{
+    ViewData["Title"] = L["Settings"].Value;
+}
+@* Settings page: overstay limit, and the CSV import of employees and contractors (bottom).
+   The first form posts to SettingsController.Index; the second button sends reset=true
+   to restore the default from appsettings.json. Values are stored in settings.json in the data folder. *@
+<div class="form-page">
+    <h1 class="fs-3 mb-3">@L["Settings"]</h1>
+    <form asp-action="Index" method="post" class="card shadow-sm card-body">
+        <h2 class="fs-5">@L["Alerts (expired / overstay)"]</h2>
+        <div class="row g-3 align-items-start">
+            <div class="col-sm-5 col-md-4">
+                <label asp-for="OverstayHours" class="form-label"></label>
+                @* type="number" with min/max: the browser shows a number field with up/down arrows. *@
+                <input asp-for="OverstayHours" class="form-control form-control-lg" type="number" min="1" max="72" step="1" />
+                <div class="form-text">@L["Default: {0} hours", Model.DefaultOverstayHours]</div>
+                <span asp-validation-for="OverstayHours" class="text-danger small"></span>
+            </div>
+            <div class="col-sm-7 col-md-8">
+                <div class="preview">
+                    @L["Contractors and visitors who are still inside after this many hours are flagged as overstay on the guard screen. Employees are never flagged."]
+                    <br /><br />
+                    @L["Expired passes are not set here: they follow each contractor's \"valid until\" date in Registrations."]
+                </div>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 justify-content-end mt-4">
+            <button type="submit" name="reset" value="true" class="btn btn-outline-secondary rounded-0" formnovalidate>@L["Restore default"]</button>
+            <button type="submit" class="btn btn-dark toggle">@L["Save"]</button>
+        </div>
+    </form>
+
+    @* ---- Bulk import of employees and contractors from a CSV file ----
+       enctype="multipart/form-data" is required to send a file with a form.
+       The file is checked completely first; if any row has an error, nothing is imported. *@
+    <div class="card shadow-sm card-body mt-3" id="import">
+        <h2 class="fs-5">@L["Import employees and contractors (CSV)"]</h2>
+        <p>@L["Add or update many people at once. Existing people are updated, not added twice: contractors are matched by badge no., employees by full name and company."]</p>
+
+        <p>
+            <a class="btn btn-outline-primary rounded-0" asp-action="ImportTemplate">@L["Download CSV template"]</a>
+        </p>
+
+        @* Column explanation, so the registrations staff know what to fill in. *@
+        <div class="table-responsive">
+            <table class="table table-sm bo-table">
+                <thead><tr><th>@L["Column"]</th><th>@L["Required"]</th><th>@L["What to fill in"]</th></tr></thead>
+                <tbody>
+                    <tr><td><code>Type</code></td><td>@L["Yes"]</td><td>@L["Employee or Contractor"]</td></tr>
+                    <tr><td><code>FullName</code></td><td>@L["Yes"]</td><td>@L["Full name"]</td></tr>
+                    <tr><td><code>Company</code></td><td>@L["Yes"]</td><td>@L["Company"]</td></tr>
+                    <tr><td><code>Department</code></td><td>@L["Employees"]</td><td>@L["Department (employees only)"]</td></tr>
+                    <tr><td><code>BadgeNo</code></td><td>@L["No"]</td><td>@L["Contractors only; empty = next free number"]</td></tr>
+                    <tr><td><code>ContactPerson</code></td><td>@L["Contractors"]</td><td>@L["Full name of an active employee (may also be in the same file)"]</td></tr>
+                    <tr><td><code>Phone</code></td><td>@L["No"]</td><td>@L["Phone"]</td></tr>
+                    <tr><td><code>ValidFrom</code></td><td>@L["No"]</td><td>@L["Date as yyyy-mm-dd, e.g. 2026-01-01"]</td></tr>
+                    <tr><td><code>ValidUntil</code></td><td>@L["Contractors"]</td><td>@L["Date as yyyy-mm-dd, e.g. 2027-06-30"]</td></tr>
+                    <tr><td><code>Active</code></td><td>@L["No"]</td><td>@L["Yes or No (empty = Yes); No = blocked"]</td></tr>
+                    <tr><td><code>Note</code></td><td>@L["No"]</td><td>@L["Note for guards"]</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        @* Errors of a failed import: the first 50, with the line number in the file. *@
+        @if (Model.ImportErrors.Count > 0)
+        {
+            <div class="form-error mb-3" role="alert">
+                <div>@L["Nothing was imported. Correct these rows and upload the file again:"]</div>
+                <ul class="mb-0 mt-1">
+                    @foreach (var e in Model.ImportErrors.Take(50)) { <li>@e</li> }
+                </ul>
+                @if (Model.ImportErrors.Count > 50) { <div class="mt-1">@L["... and {0} more.", Model.ImportErrors.Count - 50]</div> }
+            </div>
+        }
+
+        <form asp-action="Import" method="post" enctype="multipart/form-data" class="d-flex flex-wrap gap-2 align-items-center">
+            @* accept=".csv" makes the file picker show CSV files first. *@
+            <input type="file" name="file" accept=".csv,text/csv" class="form-control" style="max-width: 420px" required />
+            <button type="submit" class="btn btn-dark toggle">@L["Import"]</button>
+        </form>
+        <p class="small text-body-secondary mt-2 mb-0">@L["Save the file from Excel as CSV (UTF-8). Separator ; or , both work. If any row has an error, nothing is imported."]</p>
+    </div>
+</div>

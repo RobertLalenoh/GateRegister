@@ -1,0 +1,78 @@
+@model List<ManualBlock>
+@{
+    var title = Model.OfType<HeadingBlock>().FirstOrDefault(h => h.Level == 1)?.Text ?? L["Help"].Value;
+    ViewData["Title"] = L["Help"].Value;
+    var sections = Model.OfType<HeadingBlock>().Where(h => h.Level == 2).ToList();
+}
+@* Help page: the user manual (Help/manual-en.md or manual-id.md, depending on EN / ID), turned into HTML
+   from the blocks that ManualService reads. ManualService.ToHtml encodes all text first, so Html.Raw is safe. *@
+<div class="manual">
+    <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+        <h1 class="fs-3 mb-0">@title</h1>
+        <a class="btn btn-dark toggle ms-auto" asp-action="Pdf">@L["Download PDF"]</a>
+    </div>
+
+    @* Table of contents: links to the numbered sections further down the page. *@
+    <nav class="card card-body shadow-sm mb-4" aria-label="@L["Contents"]">
+        <div class="fw-bold mb-1">@L["Contents"]</div>
+        <ul class="list-unstyled manual-toc mb-0">
+            @foreach (var s in sections) { <li><a href="#@s.Anchor">@s.Text</a></li> }
+        </ul>
+    </nav>
+
+    @foreach (var block in Model)
+    {
+        switch (block)
+        {
+            case HeadingBlock { Level: 1 }:
+                break;
+            case HeadingBlock { Level: 2 } h2:
+                <h2 id="@h2.Anchor" class="fs-4 mt-4">@h2.Text</h2>
+                break;
+            case HeadingBlock h3:
+                <h3 id="@h3.Anchor" class="fs-5 mt-3">@h3.Text</h3>
+                break;
+            case ParagraphBlock p:
+                <p>@Html.Raw(ManualService.ToHtml(p.Text))</p>
+                break;
+            case ListBlock { Checklist: true } check:
+                <ul class="list-unstyled manual-check">
+                    @foreach (var item in check.Items) { <li><span class="tick-box"></span> @Html.Raw(ManualService.ToHtml(item.Text))</li> }
+                </ul>
+                break;
+            case ListBlock { Ordered: true } ordered:
+                @* Numbered lists keep their own numbers (a list can continue after a table, e.g. 3. and 4.). *@
+                <ol class="manual-list" start="@ordered.Items[0].Number">
+                    @foreach (var item in ordered.Items)
+                    {
+                        <li>
+                            @Html.Raw(ManualService.ToHtml(item.Text))
+                            @if (item.SubItems.Count > 0)
+                            {
+                                <ul>@foreach (var sub in item.SubItems) { <li>@Html.Raw(ManualService.ToHtml(sub))</li> }</ul>
+                            }
+                        </li>
+                    }
+                </ol>
+                break;
+            case ListBlock bullets:
+                <ul class="manual-list">
+                    @foreach (var item in bullets.Items) { <li>@Html.Raw(ManualService.ToHtml(item.Text))</li> }
+                </ul>
+                break;
+            case TableBlock t:
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped bo-table">
+                        <thead><tr>@foreach (var head in t.Header) { <th>@Html.Raw(ManualService.ToHtml(head))</th> }</tr></thead>
+                        <tbody>
+                            @foreach (var row in t.Rows)
+                            {
+                                <tr>@foreach (var cell in row) { <td>@Html.Raw(ManualService.ToHtml(cell))</td> }</tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                break;
+        }
+    }
+</div>

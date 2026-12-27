@@ -1,0 +1,136 @@
+/* Gate Register — Rijkshuisstijl (Dutch central government) on Bootstrap 5.3
+   Colours: lintblauw #154273, donkerblauw #01689B, hemelblauw #007BC7, groen #39870C, oranje #E17000, paars #42145F, rood #D52B1E
+   Font: Rijksoverheid Sans (licensed for government use: put the .woff2 files in wwwroot/fonts), fallback Verdana */
+
+@font-face { font-family: "RO Sans"; src: url(../fonts/ROsanswebtextregular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "RO Sans"; src: url(../fonts/ROsanswebtextbold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+/* :root = the <html> element. Custom properties (--name) defined here are CSS variables,
+   used below as var(--name). The --bs-* ones override Bootstrap's own variables, which changes
+   Bootstrap components (links, primary colour, corner radius) without editing bootstrap.css. */
+:root {
+    --lintblauw: #154273; --donkerblauw: #01689B; --hemelblauw: #007BC7; --lichtblauw: #8FCAE7;
+    --groen: #39870C; --oranje: #E17000; --paars: #42145F; --rood: #D52B1E;
+    --grijs-1: #F3F3F3; --grijs-3: #CCCCCC; --grijs-7: #535353;
+    --in: var(--groen); --in-soft: #E1EDDB; --alert-soft: #F9DFDD; --ink: #000; --muted: var(--grijs-7);
+    --bs-font-sans-serif: "RO Sans", Verdana, Arial, sans-serif;
+    --bs-primary: #01689B; --bs-primary-rgb: 1, 104, 155;
+    --bs-link-color: #01689B; --bs-link-hover-color: #154273; --bs-link-color-rgb: 1, 104, 155;
+    --bs-border-radius: 0; --bs-border-radius-sm: 0; --bs-border-radius-lg: 0;
+}
+
+body { font-size: 16px; }
+h1, h2, h3, .app-name { font-weight: 700; }
+
+/* Header: white logo bar, then dark-blue bar */
+/* Logo bar: the Eagle's Nest logo, centred on white; smaller on phones so the guard screen stays in view. */
+.logobar { background: #fff; border-bottom: 1px solid var(--grijs-3); padding: 8px 0; text-align: center; }
+.logo-link { display: inline-block; }
+.logo { height: 84px; width: auto; display: block; }
+@media (max-width: 600px) { .logo { height: 56px; } }
+.topbar { background: var(--donkerblauw); color: #fff; }
+.topbar .clock { font-variant-numeric: tabular-nums; font-size: 1.4rem; font-weight: 700; }
+.views .btn, .lang .btn { border-radius: 0; min-height: 40px; font-weight: 700; display: inline-flex; align-items: center; }
+.views .btn.active, .lang .btn.active { background: #fff; color: var(--donkerblauw); border-color: #fff; }
+.lang .btn { min-width: 48px; justify-content: center; }
+
+/* Emergency bar */
+.emergency { background: var(--rood); color: #fff; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.emergency .btn { font-weight: 700; }
+
+/* Stat strip */
+.stat { padding: 14px 18px; background: var(--grijs-1); border-left: 6px solid var(--grijs-3); height: 100%; }
+.stat .n { font-size: 2rem; font-weight: 700; line-height: 1; }
+.stat.in { background: var(--donkerblauw); border-color: var(--lintblauw); color: #fff; }
+.stat.emp { border-color: var(--lintblauw); }
+.stat.oth { border-color: var(--oranje); }
+.stat.alert-s { background: var(--alert-soft); border-color: var(--rood); }
+
+/* Search, chips, tabs */
+.search-wrap { position: relative; }
+.search-wrap svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); opacity: .6; }
+.search { font-size: 1.15rem; padding: .8rem 1rem .8rem 2.8rem; border: 2px solid var(--grijs-7); }
+.search:focus, .form-control:focus, .form-select:focus { border-color: var(--donkerblauw); box-shadow: 0 0 0 3px var(--lichtblauw); }
+.chip { min-height: 40px; display: inline-flex; align-items: center; }
+.nav-tabs .nav-link { font-weight: 700; min-height: 48px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.nav-tabs .nav-link.active { color: var(--donkerblauw); border-top: 4px solid var(--donkerblauw); }
+.badge-in { background: var(--in); color: #fff; }
+
+/* Person rows */
+/* Flexbox row: avatar, text (flex-grow-1 takes the remaining space) and the button on the right. */
+.person { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-bottom: 1px solid var(--bs-border-color); }
+.person:hover { background: var(--grijs-1); }
+.person.blocked { background: var(--alert-soft); }
+.avatar { flex: none; width: 48px; height: 48px; display: grid; place-items: center; font-weight: 700; color: #fff; }
+.av-Employee { background: var(--lintblauw); }
+.av-Contractor { background: var(--oranje); }
+.av-Visitor { background: var(--paars); }
+.person .meta { color: var(--muted); font-size: .9rem; }
+.since { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Buttons */
+.toggle { min-width: 132px; min-height: 48px; font-weight: 700; }
+.btn-dark { background: var(--donkerblauw); border-color: var(--donkerblauw); color: #fff; }
+.btn-dark:hover, .btn-dark:focus { background: var(--lintblauw); border-color: var(--lintblauw); color: #fff; }
+.btn-in { background: var(--in); border-color: var(--in); color: #fff; }
+.btn-in:hover, .btn-in:focus { background: #2c6a09; border-color: #2c6a09; color: #fff; }
+.btn-out { background: #fff; border: 2px solid var(--donkerblauw); color: var(--donkerblauw); }
+.btn-out:hover, .btn-out:focus { background: var(--donkerblauw); color: #fff; }
+.btn-outline-primary { color: var(--donkerblauw); border-color: var(--donkerblauw); }
+.btn-outline-primary:hover { background: var(--donkerblauw); border-color: var(--donkerblauw); color: #fff; }
+.btn-sos { background: var(--rood); border-color: var(--rood); color: #fff; font-weight: 700; }
+.btn-sos:hover, .btn-sos:focus { background: #a8231a; border-color: #a8231a; color: #fff; }
+.text-danger { color: var(--rood) !important; }
+
+/* Feed */
+.feed li { padding: 8px 0; border-bottom: 1px solid var(--bs-border-color); font-size: .92rem; }
+.feed time { font-variant-numeric: tabular-nums; color: var(--muted); margin-right: 6px; }
+
+/* Help page: the user manual */
+.manual { max-width: 900px; }
+.manual p, .manual li { max-width: 75ch; }
+.manual-toc { columns: 2; column-gap: 2rem; }
+.manual-toc li { margin-bottom: 4px; }
+@media (max-width: 600px) { .manual-toc { columns: 1; } }
+.manual-check li { margin-bottom: 6px; }
+.manual-check .tick-box { vertical-align: -3px; margin-right: 6px; }
+.manual h2 { color: var(--lintblauw); border-bottom: 2px solid var(--grijs-3); padding-bottom: 4px; scroll-margin-top: 12px; }
+.manual h3 { scroll-margin-top: 12px; }
+.manual .bo-table th { background: var(--donkerblauw); color: #fff; }
+
+/* Back office, incidents, reports */
+.form-page { max-width: 880px; }
+.form-page-wide { max-width: 1000px; }
+.bo-table td, .bo-table th { vertical-align: middle; }
+.bo-table .muted { color: var(--muted); font-size: .9rem; }
+.st, .sev { display: inline-block; padding: 2px 8px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.st-ok { background: var(--in-soft); color: var(--groen); }
+.st-bad { background: var(--alert-soft); color: var(--rood); }
+.st-wait { background: #FFF4DC; color: #8a5a00; }
+.sev { color: #fff; }
+.sev-low { background: var(--grijs-7); }
+.sev-medium { background: var(--oranje); }
+.sev-high { background: var(--rood); }
+.sev-critical { background: #000; outline: 2px solid var(--rood); }
+.form-error { background: var(--alert-soft); color: var(--rood); padding: 8px 12px; font-weight: 700; }
+.form-error:empty, .form-error.validation-summary-valid { display: none; }
+.period .btn { min-height: 44px; font-weight: 700; }
+.period .btn-check:checked + .btn { background: var(--donkerblauw); border-color: var(--donkerblauw); color: #fff; }
+.preview { background: var(--grijs-1); border-left: 6px solid var(--donkerblauw); padding: 12px 14px; }
+.numbers { background: var(--alert-soft); padding: 10px 14px; font-size: .92rem; }
+.numbers strong { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.ilog li { border-left: 3px solid var(--donkerblauw); padding: 4px 0 4px 10px; margin-bottom: 6px; font-size: .92rem; }
+.check-col { width: 48px; text-align: center; }
+.tick-box { display: inline-block; width: 18px; height: 18px; border: 2px solid var(--grijs-7); }
+
+/* Media queries apply rules only on small screens (phones): the button moves below the text. */
+@media (max-width: 600px) {
+    .person { flex-wrap: wrap; }
+    .person form, .person .toggle { width: 100%; }
+}
+
+/* Rules for printing (evacuation list): hide header and banners, plain cards. */
+@media print {
+    .logobar, .topbar, .emergency, .alert { display: none !important; }
+    .card { border: 0; box-shadow: none !important; }
+}

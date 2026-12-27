@@ -1,0 +1,4 @@
+@* Partial view: a small reusable piece of HTML, used as <partial name="_TypeBadge" model="..." />.
+   Shows the translated person type as a grey Bootstrap badge. *@
+@model PersonType
+<span class="badge text-bg-light border ms-1">@L[Labels.Of(Model)]</span>

@@ -1,0 +1,16 @@
+@* @model declares the type of data this view receives (from the view component). *@
+@model List<Incident>
+@* Render nothing when there is no open serious incident; otherwise show the newest one,
+   plus "(+2)" when more are open. *@
+@if (Model.Count > 0)
+{
+    var i = Model[0];
+    <div class="emergency" role="alert">
+        <strong>@L["OPEN EMERGENCY"]: @L[Labels.Of(i.Type)] · @i.Location · @Clock.ToLocal(i.OccurredUtc).ToString("HH:mm")</strong>
+        @if (Model.Count > 1) { <span>(+@(Model.Count - 1))</span> }
+        <span class="ms-auto d-flex gap-2">
+            <a class="btn btn-light btn-sm" asp-controller="Home" asp-action="Evacuation">@L["Evacuation list"]</a>
+            <a class="btn btn-outline-light btn-sm" asp-controller="Incidents" asp-action="Edit" asp-route-id="@i.Id">@L["View incident"]</a>
+        </span>
+    </div>
+}
