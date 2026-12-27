@@ -61,22 +61,68 @@ They are copies of the "Eagle's Nest Gate Register – User manual" document: to
 tab of that document as Markdown and replace the two files. See `Services/ManualService.cs` for the supported
 Markdown (headings, paragraphs, lists, checklists, tables, **bold**).
 
-## Docker
+## Run with Docker
 
-The `Dockerfile` (in the project folder) builds a Linux image; `docker-compose.yml` (in the solution
-folder) runs it with a volume for the database.
+You only need [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows or macOS; on Windows use
+Linux containers) or Docker Engine with the Compose plugin (Linux), and Git. You do not need Visual Studio or .NET.
+
+**1. Download the code**
 
 ```
-# in the solution folder
+git clone https://github.com/RobertLalenoh/GateRegister.git
+cd GateRegister
+```
+
+**2. Build and start the app** (the first build downloads the .NET images and takes a few minutes)
+
+```
 docker compose up -d --build
 ```
-Then open http://localhost:8080. The SQLite database and the data-protection keys are stored in the `gateregister-data` volume at `/app/data`.
 
-For real use, put a reverse proxy with **HTTPS** in front of the container (IIS with ARR, nginx,
-Traefik).
+**3. Open http://localhost:8080**
 
-**Backups:** copy `gateregister.db` from the volume (or `App_Data`) regularly, e.g.
-`docker cp <container>:/app/data/gateregister.db .`, ideally while the app is stopped.
+The database starts empty. Add employees and contractors under **Registrations**, or import a CSV file under **Settings**.
+
+> **Security:** the app has no login. By default, other computers on your network can open it too. To allow only
+> your own computer, change the port in `docker-compose.yml` to `"127.0.0.1:8080:8080"`. Never expose it directly
+> to the internet.
+
+### Everyday commands
+
+Run these in the folder that contains `docker-compose.yml`:
+
+| Task | Command |
+|---|---|
+| See if it is running | `docker compose ps` |
+| Follow the log | `docker compose logs -f` |
+| Stop (keeps the data) | `docker compose down` |
+| Start again | `docker compose up -d` |
+| Update to the latest code | `git pull`, then `docker compose up -d --build` |
+| Stop and **delete all data** | `docker compose down -v` |
+
+### Settings in docker-compose.yml
+
+| Setting | Meaning |
+|---|---|
+| `ports: "8080:8080"` | The first number is the port on your computer. If 8080 is in use, choose another, e.g. `"8090:8080"`, and open http://localhost:8090 |
+| `Site__PostName` | Guard post name, recorded with every check-in, check-out and incident |
+| `Site__TimeZone` | Time zone, e.g. `Asia/Jakarta` |
+| `ASPNETCORE_ENVIRONMENT` | `Production` starts empty. `Development` fills an empty database with made-up sample data (for a demo only) |
+
+Run `docker compose up -d` after changing a setting.
+
+### Data and backups
+
+The SQLite database, the saved settings and the data-protection keys are in the `gateregister-data` volume, at
+`/app/data` in the container. They survive restarts and updates. To copy the database to the current folder:
+
+```
+docker compose stop
+docker compose cp gateregister:/app/data/gateregister.db .
+docker compose start
+```
+
+For real use, put a reverse proxy with **HTTPS** in front of the container (IIS with ARR, nginx, Traefik).
 
 ## Using .NET 10 LTS instead
 
@@ -109,4 +155,4 @@ GateRegister/
 - **Logo**: `wwwroot/img/eagles-nest.png` (shown in `Views/Shared/_Layout.cshtml`); favicon `wwwroot/img/favicon.png`.
 - **QuestPDF licence**: check whether the Community licence applies to your organisation.
 - **Privacy (UU PDP)**: agree a retention period for visits and incidents, and who may read incident reports.
-- **HTTPS** and **backups** of the SQLite file (see Docker above).
+- **HTTPS** and **backups** of the SQLite file (see "Run with Docker" above).
